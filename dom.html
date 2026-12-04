@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPB DOM · Order flow DOM para NinjaTrader 8 · OPB Labs</title>
+<meta name="description" content="OPB DOM: escalera de precios para NinjaTrader 8 con libro Level 2, volumen agresivo, pull/stack, delta, perfil de sesión, zonas de imbalance y operativa con ATM. Probado en NQ, MNQ y ES.">
+<meta property="og:title" content="OPB DOM · Order flow DOM para NinjaTrader 8">
+<meta property="og:description" content="Quién compra, quién vende y quién retira liquidez, precio a precio. By OPB Labs.">
+<meta property="og:image" content="https://opb-labs.com/assets/opb-dom-ladder.jpg">
+<link rel="alternate" hreflang="es" href="https://opb-labs.com/dom">
+<link rel="alternate" hreflang="en" href="https://opb-labs.com/en/tools#dom">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--bg:#0B0B0C;--panel:#131417;--panel2:#1a1c20;--line:#26292f;--acc:#1496BE;--w:#F2F2F2;--t2:#BEC2C8;--t3:#787C82;--g:#4CD964;--r:#FF5252;--y:#FFE14D}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--w);font-family:Montserrat,system-ui,sans-serif;font-weight:500;line-height:1.6;font-size:17px}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--w);transition:.2s;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--acc);transform:translateY(-2px)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 10px 30px -10px rgba(20,150,190,.7)}
+.kicker{display:inline-block;color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+h1{font-weight:800;font-size:clamp(34px,5.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 18px}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+h2{font-weight:800;font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-.01em;margin:10px 0 14px}
+.sub{color:var(--t2);font-size:19px;max-width:620px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 22px 64px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--t3);font-size:14px;font-weight:600}
+.trust span:before{content:"✓ ";color:var(--g)}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g)}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(20,150,190,.35);margin:0}
+.shot .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#C8361F;color:#fff;font-weight:700;font-size:13px}
+.shot .bar i{font-style:normal;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:11px;opacity:.85}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--t3);padding:10px 14px;background:var(--panel);border-top:1px solid var(--line)}
+.hero .shot{max-width:440px;justify-self:end;width:100%}
+.mini{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+.colgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+.col{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.col b{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--acc)}
+.col p{margin:0;color:var(--t2);font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin:6px 0 8px;font-size:19px;font-weight:700}.card p{margin:0;color:var(--t2);font-size:15.5px}
+.card .new{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;color:var(--acc);border:1px solid rgba(20,150,190,.45);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.feat{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.feat li{display:grid;grid-template-columns:16px 1fr;gap:12px}
+.feat li:before{content:"";width:10px;height:10px;margin-top:9px;background:var(--acc);border-radius:2px}
+.feat span{color:var(--t2)}
+.note{border-left:3px solid var(--y);background:rgba(255,225,77,.06);padding:14px 18px;border-radius:0 10px 10px 0;color:var(--t2);font-size:15.5px;margin-top:22px}
+.note b{color:var(--w)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--t2);font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--t3);font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+td{color:var(--t2)}td:first-child{color:var(--w);font-weight:700}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--acc);font-weight:800}details[open] summary:after{content:"–"}
+details p{color:var(--t2);margin:10px 0 0}
+.contact{background:linear-gradient(135deg,rgba(20,150,190,.18),rgba(20,150,190,.03));border:1px solid rgba(20,150,190,.35);border-radius:22px;padding:44px 30px;text-align:center}
+.contact .cta{justify-content:center}
+.mail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.mail code{font-family:"JetBrains Mono",monospace;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:12px 16px;border-radius:10px;user-select:all}
+.ok{min-height:1.4em;color:var(--g);font-size:14px;margin-top:10px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:860px){.hero,.split{grid-template-columns:1fr}.hero .shot{justify-self:start}.grid3,.steps,.colgrid{grid-template-columns:1fr}}
+@media(max-width:520px){section{padding:56px 0}.col{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<script src="assets/site.js" data-part="nav"></script>
+
+<header class="wrap hero">
+  <div>
+    <span class="status">Disponible · versión 1.8</span>
+    <h1>Quién compra, quién vende y quién se retira, <em>precio a precio</em></h1>
+    <p class="sub">OPB DOM es una escalera de precios para NinjaTrader 8 que junta en una sola ventana el libro de órdenes, lo que se ejecuta en cada nivel, cómo cambia la liquidez y el perfil de la sesión. Es el DOM con el que opero cada día NQ y MNQ en el canal.</p>
+    <div class="cta"><a class="btn main" href="#licencia">Solicitar licencia</a><a class="btn" href="https://www.youtube.com/@opb_labs" target="_blank" rel="noopener">▶ Verlo en operativas reales</a></div>
+    <div class="trust"><span>NinjaTrader 8</span><span>NQ · MNQ · ES</span><span>Español e inglés</span><span>Manual completo</span></div>
+  </div>
+  <figure class="shot">
+    <div class="bar">OPB DOM — NQ 12-26 <i>Ticks: 4 · RTH · barras de rango</i></div>
+    <img src="assets/opb-dom-ladder.jpg" alt="OPB DOM en el NQ: perfil de volumen, precio, P/S, libro bid y ask, volumen agresivo, delta, volumen de sesión y una zona de imbalance vendedora en la columna IMB" width="545" height="963">
+    <figcaption>Captura real del 04/12/2026 en el NQ, con una zona de imbalance vendedora (S×3) en la columna IMB.</figcaption>
+  </figure>
+</header>
+
+<section id="columnas"><div class="wrap">
+  <span class="kicker">Qué ves</span>
+  <h2>Cada columna responde a <em>una pregunta</em></h2>
+  <p class="sub">Eliges qué columnas ver, en qué orden y con qué ancho. Todo se guarda en perfiles para cambiar de instrumento o de estilo con un clic.</p>
+  <div class="colgrid">
+    <div class="col"><b>VP</b><p>¿Dónde se ha negociado más en la sesión? Perfil de volumen con POC, VAH y VAL.</p></div>
+    <div class="col"><b>Bid / Ask</b><p>¿Cuántos contratos esperan en cada precio? Libro Level 2, con paredes y huecos de liquidez marcados.</p></div>
+    <div class="col"><b>@Bid / @Ask</b><p>¿Quién ha golpeado a mercado hace un momento? Ventana de 5 a 60 s, por nivel o solo donde se subasta ahora.</p></div>
+    <div class="col"><b>P/S</b><p>¿Se añade o se retira liquidez sin operar? Pull y stack contrastados con grabaciones reales del libro.</p></div>
+    <div class="col"><b>Delta</b><p>¿Quién ha ganado la batalla en ese precio durante la sesión?</p></div>
+    <div class="col"><b>Bid P / Ask P</b><p>Volumen de toda la sesión a cada lado, para ver dónde se defendió de verdad.</p></div>
+    <div class="col"><b>Ord · PnL</b><p>Tus órdenes en la escalera y cuánto ganas o pierdes si el precio llega a cada fila.</p></div>
+    <div class="col"><b>IMB</b><p>Zonas de imbalance con las mismas reglas que el footprint: contexto de dónde hubo agresión fuerte.</p></div>
+  </div>
+</div></section>
+
+<section id="zonas"><div class="wrap">
+  <span class="kicker">Zonas de imbalance</span>
+  <h2>Las mismas zonas que tu <em>footprint</em>, en el DOM</h2>
+  <p class="sub">El DOM reconstruye las velas de minutos o de rango igual que NinjaTrader y aplica las reglas del footprint OPBFootprintV2: ratio diagonal, volumen mínimo en RTH y ETH, imbalances seguidos y ticks por nivel. La zona aparece en el DOM a la vez que en el gráfico, incluso mientras la vela se forma.</p>
+  <figure class="shot" style="margin-top:28px">
+    <img src="assets/opb-dom-imb.jpg" alt="A la izquierda, el footprint de rango de NinjaTrader con un rectángulo de imbalance vendedor; a la derecha, el OPB DOM con la misma zona S×3 10:48 en la columna IMB" width="1468" height="320">
+    <figcaption>Misma vela, misma zona: el footprint (izquierda) y la columna IMB del OPB DOM (derecha), en el NQ con barras de rango 100.</figcaption>
+  </figure>
+  <div class="split" style="align-items:start;margin-top:8px">
+    <ul class="feat">
+      <li><div>Barras de 30 s, de 1 a 30 min o de rango <span>(validadas vela a vela con el gráfico)</span>.</div></li>
+      <li><div>Zona provisional mientras la vela se forma, fija al cerrar y en contorno cuando el precio la mitiga.</div></li>
+      <li><div>Se reconstruyen con el histórico al abrir el DOM: no hay que esperar.</div></li>
+    </ul>
+    <p class="note"><b>Contexto, no señal.</b> Lo probé con los datos tick del NQ de 2025: las zonas por sí solas no dan ventaja para operar. Te dicen dónde hubo agresión fuerte; lo que haga el precio al volver es cosa tuya.</p>
+  </div>
+</div></section>
+
+<section id="funciones"><div class="wrap">
+  <span class="kicker">Funciones</span>
+  <h2>Lo que necesitas para leer el flujo <em>y ejecutar</em></h2>
+  <div class="grid3">
+    <div class="card"><span class="mini">Detector</span><h3>Absorción y pull al tocar</h3><p>Marca A cuando se ejecuta mucho más de lo visible y el nivel aguanta, y P cuando la liquidez se retira con el precio encima. Se ajusta solo a cada instrumento.</p></div>
+    <div class="card"><span class="mini">Alertas</span><h3>Paredes y agresión</h3><p>Aviso en texto o con sonido cuando aparece un extremo a pocos niveles del precio, con un mínimo de contratos que decides tú.</p></div>
+    <div class="card"><span class="mini">Contexto</span><h3>Niveles RTH, P-RTH y ETH</h3><p>Apertura, máximo y mínimo de cada sesión dibujados en la escalera, con aviso cuando el precio los toca.</p></div>
+    <div class="card"><span class="mini">Sesión</span><h3>Auto <span class="new">NUEVO</span></h3><p>Pasa sola a RTH a las 9:30 ET y a ETH a las 18:00 ET. Se acabó olvidarse de cambiar el filtro de sesión.</p></div>
+    <div class="card"><span class="mini">Agresión</span><h3>Reciente «Actual» <span class="new">NUEVO</span></h3><p>@Bid y @Ask solo donde se subasta ahora: lo que el precio deja atrás se borra y no se confunde con las órdenes límite.</p></div>
+    <div class="card"><span class="mini">Ejecución</span><h3>Operar desde el DOM</h3><p>Clic para órdenes límite y stop, arrastrar para moverlas, estrategias ATM, FLAT, REV y CXL. Sin atajos de compra o venta para evitar errores.</p></div>
+    <div class="card"><span class="mini">Riesgo</span><h3>Límite de contratos</h3><p>Máximo de micros y minis por cuenta: bloquea cualquier orden que te deje por encima, pensado para cuentas de fondeo.</p></div>
+    <div class="card"><span class="mini">Grabar vídeos</span><h3>Ocultar cuenta</h3><p>Muestra solo el principio del nombre de las cuentas reales para grabar o compartir pantalla sin enseñar el número.</p></div>
+    <div class="card"><span class="mini">Soporte</span><h3>Diagnóstico integrado</h3><p>Si algo falla, activas el diagnóstico, reproduces el problema y me envías la carpeta. Respondo en español y en inglés.</p></div>
+  </div>
+</div></section>
+
+<section id="licencia"><div class="wrap">
+  <span class="kicker">Cómo conseguirlo</span>
+  <h2>Licencia ligada a tu PC, <em>por correo</em></h2>
+  <p class="sub">Por ahora la venta es directa: me escribes, te envío el DOM y tu clave. Sin intermediarios.</p>
+  <div class="steps">
+    <div class="step"><h3>Escríbeme</h3><p>Pídelo en <b>contacto@opb-labs.com</b> y dime si prefieres pago único o suscripción. Te respondo con el precio y el archivo de instalación.</p></div>
+    <div class="step"><h3>Instala y copia tu Machine ID</h3><p>Importa el .zip en NinjaTrader 8 (Tools → Import → NinjaScript Add-On), abre OPB DOM y copia el Machine ID del panel Licencia.</p></div>
+    <div class="step"><h3>Activa tu clave</h3><p>Envíame el Machine ID, recibe tu clave de licencia, pégala en el panel y pulsa Activar. Listo.</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Modalidad</th><th>Duración</th><th>Al terminar</th></tr></thead>
+    <tbody>
+      <tr><td>Pago único</td><td>Perpetua</td><td>No caduca</td></tr>
+      <tr><td>Suscripción</td><td>Hasta la fecha de la licencia</td><td>Aviso 7 días antes; se renueva con una clave nueva</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="requisitos"><div class="wrap split" style="align-items:start">
+  <div>
+    <span class="kicker">Requisitos</span>
+    <h2>Qué necesitas</h2>
+    <ul class="feat">
+      <li><div>Windows 10 u 11 con <b>NinjaTrader 8.1.8.4 o posterior</b> <span>(64 bits)</span>.</div></li>
+      <li><div>Datos del CME en tiempo real con <b>profundidad de mercado (Level 2)</b> y tick a tick <span>(sin Level 2, Bid, Ask y P/S quedan vacías)</span>.</div></li>
+      <li><div>Para practicar basta la cuenta de simulación <b>Sim101</b> de NinjaTrader.</div></li>
+      <li><div>Pensado y probado en <b>NQ, MNQ y ES</b>.</div></li>
+    </ul>
+  </div>
+  <div>
+    <span class="kicker">Preguntas frecuentes</span>
+    <h2>Antes de pedirlo</h2>
+    <details><summary>¿El DOM me dice cuándo comprar o vender?</summary><p>No. Muestra lo que pasa en el libro y en las operaciones para que tomes tus decisiones. Ninguna columna, alerta ni zona es una señal de entrada.</p></details>
+    <details><summary>¿Puedo usarlo en dos ordenadores?</summary><p>Cada licencia va ligada al Machine ID de un PC. Si cambias de ordenador, escríbeme y lo vemos.</p></details>
+    <details><summary>¿Necesito saber mucho de order flow?</summary><p>No. El manual empieza desde cero y explica cada columna con ejemplos. Además, el curso gratuito <a href="aprende.html">De cero a Orderflow</a> está en esta web.</p></details>
+    <details><summary>¿Está en inglés?</summary><p>Sí. Toma el idioma de NinjaTrader (español o inglés) y se puede cambiar en el panel Licencia.</p></details>
+    <details><summary>¿Cómo pido soporte?</summary><p>Por correo a contacto@opb-labs.com. Con el diagnóstico integrado lo normal es resolverlo en uno o dos correos.</p></details>
+  </div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+  <div class="contact">
+    <span class="kicker">OPB DOM · by OPB Labs</span>
+    <h2>¿Lo quieres probar en tu NinjaTrader?</h2>
+    <p class="sub" style="margin:0 auto">Escríbeme y te cuento precio, modalidades y cómo instalarlo. Atiendo en español y en inglés.</p>
+    <div class="cta"><a class="btn main" href="mailto:contacto@opb-labs.com?subject=Licencia%20OPB%20DOM&amp;body=Hola%2C%20me%20interesa%20el%20OPB%20DOM.%0D%0A%0D%0AModalidad%20(pago%20%C3%BAnico%20o%20suscripci%C3%B3n)%3A%20%0D%0AInstrumentos%20que%20opero%3A%20%0D%0A">Solicitar licencia</a></div>
+    <div class="mail"><code id="mail">contacto@opb-labs.com</code><button class="btn" id="copy" type="button">Copiar</button></div>
+    <p class="ok" id="ok" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<script src="assets/site.js" data-part="footer"></script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var t=document.getElementById('mail').textContent.trim(),ok=document.getElementById('ok');
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Seleccionado: pulsa Ctrl+C para copiarlo.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){ok.textContent='Copiado: '+t;},sel);}else sel();
+});
+</script>
+</body>
+</html>

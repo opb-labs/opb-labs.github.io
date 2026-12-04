@@ -97,24 +97,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 <section id="productos"><div class="wrap">
   <span class="kicker">Productos</span>
   <h2>Tres herramientas, un mismo flujo de trabajo</h2>
-  <p class="sub">Todavía no están a la venta. Si te interesa alguna, escríbeme y te aviso cuando esté disponible.</p>
+  <p class="sub">El OPB DOM ya está disponible con licencia por correo. El resto llegará pronto: si te interesa alguno, escríbeme y te aviso.</p>
 
   <article class="product" id="dom">
     <div>
-      <span class="status">Próximamente</span>
+      <span class="status" style="color:var(--w)">Disponible · v1.8</span>
       <h3>OPB DOM <small>AddOn de order flow</small></h3>
       <p class="what">Una escalera de precios que reúne en una sola ventana el libro de órdenes, lo que se ejecuta en cada nivel y cómo cambia la liquidez, para leer quién empuja y quién defiende antes de entrar.</p>
       <ul class="feat">
         <li><div>Libro Level 2, volumen a mercado <span>(@Bid / @Ask)</span>, delta por nivel y perfil de volumen de la sesión con POC, VAH y VAL.</div></li>
         <li><div>Columna P/S <span>(pull / stack)</span>: liquidez que se añade o se retira sin operar, contrastada con grabaciones reales del libro de NQ, MNQ y ES.</div></li>
         <li><div>Detector de absorción y de pull al tocar, con marca en el precio y sensibilidad que se ajusta sola a cada instrumento.</div></li>
-        <li><div>Alertas de paredes, agresión, pulls y stacks cerca del precio, en texto o con sonido.</div></li>
-        <li><div>Niveles clave RTH y ETH, operativa desde el DOM con estrategias ATM y perfiles guardados por instrumento.</div></li>
+        <li><div>Zonas de imbalance con las mismas reglas que el footprint <span>(minutos o rango)</span> y alertas de paredes y agresión cerca del precio.</div></li>
+        <li><div>Niveles clave RTH y ETH, sesión automática, operativa desde el DOM con estrategias ATM y perfiles guardados por instrumento.</div></li>
       </ul>
+      <div class="cta" style="margin-top:24px"><a class="btn main" href="dom.html">Ver el OPB DOM</a><a class="btn" href="dom.html#licencia">Solicitar licencia</a></div>
     </div>
     <div class="side">
       <p class="mini">Columnas configurables</p>
-      <div class="cols"><b>VP</b><b>Precio</b><b>Órdenes</b><b class="k">P/S</b><b>Bid</b><b>@Bid</b><b>@Ask</b><b>Ask</b><b class="k">Delta</b><b>PnL</b><b>Bid P</b><b>Ask P</b></div>
+      <div class="cols"><b>VP</b><b>Precio</b><b>Órdenes</b><b class="k">P/S</b><b>Bid</b><b>@Bid</b><b>@Ask</b><b>Ask</b><b class="k">Delta</b><b>PnL</b><b>Bid P</b><b>Ask P</b><b class="k">IMB</b></div>
       <p class="mini" style="margin-top:6px">Señal en el precio</p>
       <div class="cols"><b class="k">A · absorción</b><b>P · pull al tocar</b></div>
     </div>
