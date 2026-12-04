@@ -17,7 +17,7 @@
      curso.html solo existe en español: desde ahí, EN lleva a la presentación del curso en inglés. */
   var PARES = {
     'index.html': 'en/index.html', 'aprende.html': 'en/learn.html', 'curso.html': 'en/learn.html',
-    'herramientas.html': 'en/tools.html', 'documentacion.html': 'en/docs.html',
+    'herramientas.html': 'en/tools.html', 'dom.html': 'en/tools.html', 'documentacion.html': 'en/docs.html',
     'aviso-legal.html': 'en/legal.html', 'privacidad.html': 'en/privacy.html'
   };
 
@@ -26,7 +26,7 @@
     es: {
       MENU: [
         { t: 'Herramientas', href: 'herramientas.html', items: [
-          { t: 'OPB DOM', d: 'Order flow en una escalera de precios', href: 'herramientas.html#dom' },
+          { t: 'OPB DOM', d: 'Order flow en una escalera de precios', href: 'dom.html' },
           { t: 'OPB Limitador', d: 'Control de riesgo para cuentas de fondeo', href: 'herramientas.html#limitador' },
           { t: 'OPB Sticker', d: 'Notas y etiquetas sobre el gráfico', href: 'herramientas.html#sticker' },
           { t: 'En el laboratorio', d: 'Indicadores en desarrollo', href: 'herramientas.html#laboratorio' }
@@ -45,7 +45,7 @@
       ],
       CTA: { t: 'Contacto', href: 'index.html#contacto' },
       PIE: [
-        { t: 'Herramientas', items: [['OPB DOM', 'herramientas.html#dom'], ['OPB Limitador', 'herramientas.html#limitador'], ['OPB Sticker', 'herramientas.html#sticker'], ['En el laboratorio', 'herramientas.html#laboratorio']] },
+        { t: 'Herramientas', items: [['OPB DOM', 'dom.html'], ['OPB Limitador', 'herramientas.html#limitador'], ['OPB Sticker', 'herramientas.html#sticker'], ['En el laboratorio', 'herramientas.html#laboratorio']] },
         { t: 'Cursos', items: [['De cero a Orderflow', 'aprende.html'], ['Plan de estudio', 'curso.html']] },
         { t: 'Recursos', items: [['Documentación', 'documentacion.html'], ['Canal de YouTube', YT], ['Contacto', 'mailto:' + MAIL]] },
         { t: 'Legal', items: [['Aviso legal', 'aviso-legal.html'], ['Privacidad', 'privacidad.html']] }
