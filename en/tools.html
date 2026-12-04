@@ -96,24 +96,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 <section id="productos"><div class="wrap">
   <span class="kicker">Products</span>
   <h2>Three tools, one workflow</h2>
-  <p class="sub">They are not for sale yet. If you are interested in any of them, write to me and I will let you know when they are available.</p>
+  <p class="sub">OPB DOM is now available with a license by email. The others are coming soon: if you are interested in any of them, write to me and I will let you know.</p>
 
   <article class="product" id="dom">
     <div>
-      <span class="status">Coming soon</span>
+      <span class="status" style="color:var(--w)">Available · v1.8</span>
       <h3>OPB DOM <small>Order flow AddOn</small></h3>
       <p class="what">A price ladder that brings together, in a single window, the order book, what trades at each level and how liquidity changes, so you can read who is pushing and who is defending before you enter.</p>
       <ul class="feat">
         <li><div>Level 2 book, market volume <span>(@Bid / @Ask)</span>, delta per level and session volume profile with POC, VAH and VAL.</div></li>
         <li><div>P/S column <span>(pull / stack)</span>: liquidity added or removed without trading, checked against real book recordings of NQ, MNQ and ES.</div></li>
         <li><div>Absorption and pull-on-touch detector, marked on the price, with sensitivity that adapts to each instrument.</div></li>
-        <li><div>Alerts for walls, aggression, pulls and stacks near price, as text or sound.</div></li>
-        <li><div>Key RTH and ETH levels, trading from the DOM with ATM strategies and profiles saved per instrument.</div></li>
+        <li><div>Imbalance zones with the same rules as the footprint <span>(minute or range bars)</span> and alerts for walls and aggression near price.</div></li>
+        <li><div>Key RTH and ETH levels, automatic session, trading from the DOM with ATM strategies and profiles saved per instrument.</div></li>
       </ul>
+      <div class="cta" style="margin-top:24px"><a class="btn main" href="dom.html">See OPB DOM</a><a class="btn" href="dom.html#licencia">Request a license</a></div>
     </div>
     <div class="side">
       <p class="mini">Configurable columns</p>
-      <div class="cols"><b>VP</b><b>Price</b><b>Orders</b><b class="k">P/S</b><b>Bid</b><b>@Bid</b><b>@Ask</b><b>Ask</b><b class="k">Delta</b><b>PnL</b><b>Bid P</b><b>Ask P</b></div>
+      <div class="cols"><b>VP</b><b>Price</b><b>Orders</b><b class="k">P/S</b><b>Bid</b><b>@Bid</b><b>@Ask</b><b>Ask</b><b class="k">Delta</b><b>PnL</b><b>Bid P</b><b>Ask P</b><b class="k">IMB</b></div>
       <p class="mini" style="margin-top:6px">Signal on price</p>
       <div class="cols"><b class="k">A · absorption</b><b>P · pull on touch</b></div>
     </div>
