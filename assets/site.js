@@ -17,7 +17,7 @@
      curso.html solo existe en español: desde ahí, EN lleva a la presentación del curso en inglés. */
   var PARES = {
     'index.html': 'en/index.html', 'aprende.html': 'en/learn.html', 'curso.html': 'en/learn.html',
-    'herramientas.html': 'en/tools.html', 'dom.html': 'en/tools.html', 'documentacion.html': 'en/docs.html',
+    'herramientas.html': 'en/tools.html', 'dom.html': 'en/dom.html', 'documentacion.html': 'en/docs.html',
     'aviso-legal.html': 'en/legal.html', 'privacidad.html': 'en/privacy.html'
   };
 
@@ -58,7 +58,7 @@
     en: {
       MENU: [
         { t: 'Tools', href: 'en/tools.html', items: [
-          { t: 'OPB DOM', d: 'Order flow on a price ladder', href: 'en/tools.html#dom' },
+          { t: 'OPB DOM', d: 'Order flow on a price ladder', href: 'en/dom.html' },
           { t: 'OPB Limitador', d: 'Risk control for prop firm accounts', href: 'en/tools.html#limitador' },
           { t: 'OPB Sticker', d: 'Notes and labels on the chart', href: 'en/tools.html#sticker' },
           { t: 'In the lab', d: 'Indicators in development', href: 'en/tools.html#laboratorio' }
@@ -76,7 +76,7 @@
       ],
       CTA: { t: 'Contact', href: 'en/index.html#contacto' },
       PIE: [
-        { t: 'Tools', items: [['OPB DOM', 'en/tools.html#dom'], ['OPB Limitador', 'en/tools.html#limitador'], ['OPB Sticker', 'en/tools.html#sticker'], ['In the lab', 'en/tools.html#laboratorio']] },
+        { t: 'Tools', items: [['OPB DOM', 'en/dom.html'], ['OPB Limitador', 'en/tools.html#limitador'], ['OPB Sticker', 'en/tools.html#sticker'], ['In the lab', 'en/tools.html#laboratorio']] },
         { t: 'Courses', items: [['From Zero to Order Flow', 'en/learn.html'], ['Course plan (Spanish)', 'curso.html']] },
         { t: 'Resources', items: [['Docs', 'en/docs.html'], ['YouTube channel', YT], ['Contact', 'mailto:' + MAIL]] },
         { t: 'Legal', items: [['Legal notice', 'en/legal.html'], ['Privacy', 'en/privacy.html']] }
