@@ -73,6 +73,8 @@ details p{color:var(--t2);margin:10px 0 0}
 .contact .cta{justify-content:center}
 .mail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .mail code{font-family:"JetBrains Mono",monospace;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:12px 16px;border-radius:10px;user-select:all}
+.mailhelp{margin:18px auto 0;max-width:560px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--t2);font-size:15px}
+.mailhelp p{margin:0}
 .ok{min-height:1.4em;color:var(--g);font-size:14px;margin-top:10px}
 .price{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
 .pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
@@ -171,7 +173,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <h3 style="margin-top:14px">Pago único</h3>
       <div class="amount">169 $<s>220 $</s></div>
       <p>Licencia perpetua para tu PC: no caduca. Precio normal 220 $ a partir del 1 de enero de 2027.</p>
-      <div class="cta" style="margin-top:22px"><a class="btn main" href="mailto:contacto@opb-labs.com?subject=OPB%20DOM%20-%20oferta%20pago%20%C3%BAnico%20169%20%24">Quiero la oferta</a><a class="btn" href="#contacto">Probar primero</a></div>
+      <div class="cta" style="margin-top:22px"><a class="btn main mailbtn" href="#contacto" data-su="OPB DOM - oferta pago único 169 $" data-body="">Quiero la oferta</a><a class="btn" href="#contacto">Probar primero</a></div>
     </div>
     <div class="pcard">
       <span class="mini">Sin compromiso</span>
@@ -225,9 +227,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <span class="kicker">OPB DOM · by OPB Labs</span>
     <h2>¿Lo quieres probar en tu NinjaTrader?</h2>
     <p class="sub" style="margin:0 auto">Escríbeme y te envío el instalador: 7 días gratis y, si te convence, 169 $ en pago único hasta el 31/12/2026. Atiendo en español y en inglés.</p>
-    <div class="cta"><a class="btn main" href="mailto:contacto@opb-labs.com?subject=OPB%20DOM&amp;body=Hola%2C%20me%20interesa%20el%20OPB%20DOM.%0D%0A%0D%0AQuiero%20(probarlo%207%20d%C3%ADas%20%2F%20pago%20%C3%BAnico%20%2F%20suscripci%C3%B3n%20mensual%2C%20trimestral%2C%20semestral%20o%20anual)%3A%20%0D%0AInstrumentos%20que%20opero%3A%20%0D%0A">Pedir el OPB DOM</a></div>
+    <div class="cta"><a class="btn main mailbtn" href="#contacto" data-su="OPB DOM" data-body="Hola, me interesa el OPB DOM.&#10;&#10;Quiero (probarlo 7 días / pago único / suscripción mensual, trimestral, semestral o anual): &#10;Instrumentos que opero: &#10;">Pedir el OPB DOM</a></div>
     <div class="mail"><code id="mail">contacto@opb-labs.com</code><button class="btn" id="copy" type="button">Copiar</button></div>
     <p class="ok" id="ok" aria-live="polite"></p>
+    <div id="mailhelp" class="mailhelp" hidden><p>¿No se ha abierto tu programa de correo? He copiado la dirección <b>contacto@opb-labs.com</b>. También puedes escribirme desde:</p><div class="cta" style="justify-content:center;margin-top:12px"><a class="btn" id="gmail" target="_blank" rel="noopener">Gmail</a><a class="btn" id="outlook" target="_blank" rel="noopener">Outlook.com</a></div></div>
   </div>
 </div></section>
 
@@ -238,6 +241,23 @@ document.getElementById('copy').addEventListener('click',function(){
   function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Seleccionado: pulsa Ctrl+C para copiarlo.';}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){ok.textContent='Copiado: '+t;},sel);}else sel();
 });
+
+(function(){
+  var MAIL='contacto'+'@'+'opb-labs.com';
+  function enc(x){return encodeURIComponent(x||'');}
+  document.querySelectorAll('.mailbtn').forEach(function(b){
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var su=b.getAttribute('data-su')||'OPB DOM', body=b.getAttribute('data-body')||'';
+      document.getElementById('gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+MAIL+'&su='+enc(su)+'&body='+enc(body);
+      document.getElementById('outlook').href='https://outlook.live.com/mail/0/deeplink/compose?to='+MAIL+'&subject='+enc(su)+'&body='+enc(body);
+      var h=document.getElementById('mailhelp'); h.hidden=false;
+      try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(MAIL).then(function(){document.getElementById('ok').textContent='Dirección copiada: contacto@opb-labs.com';},function(){}); }catch(e){}
+      document.getElementById('contacto').scrollIntoView({behavior:'smooth',block:'center'});
+      window.location.href='mailto:'+MAIL+'?subject='+enc(su)+'&body='+enc(body);
+    });
+  });
+})();
 </script>
 </body>
 </html>
