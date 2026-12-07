@@ -74,6 +74,19 @@ details p{color:var(--t2);margin:10px 0 0}
 .mail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .mail code{font-family:"JetBrains Mono",monospace;font-size:17px;background:var(--bg);border:1px solid var(--line);padding:12px 16px;border-radius:10px;user-select:all}
 .ok{min-height:1.4em;color:var(--g);font-size:14px;margin-top:10px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.pcard.hot{border-color:rgba(20,150,190,.6);background:linear-gradient(160deg,rgba(20,150,190,.16),var(--panel) 60%)}
+.pcard h3{margin:4px 0 6px;font-size:20px}
+.amount{font-size:46px;font-weight:800;line-height:1.1;margin:10px 0 4px}
+.amount s{font-size:22px;color:var(--t3);font-weight:600;margin-left:10px}
+.amount small{font-size:17px;color:var(--t2);font-weight:600}
+.pcard p{color:var(--t2);font-size:15px;margin:6px 0 0}
+.pcard table{margin-top:8px}
+.offer{display:inline-flex;align-items:center;gap:8px;background:rgba(255,225,77,.12);border:1px solid rgba(255,225,77,.45);color:var(--y);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.offerbar{margin-top:18px;display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--t2);font-size:15px}
+.offerbar b{color:var(--w)}
+@media(max-width:860px){.price{grid-template-columns:1fr}}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:860px){.hero,.split{grid-template-columns:1fr}.hero .shot{justify-self:start}.grid3,.steps,.colgrid{grid-template-columns:1fr}}
 @media(max-width:520px){section{padding:56px 0}.col{grid-template-columns:1fr;gap:4px}}
@@ -84,11 +97,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 <header class="wrap hero">
   <div>
-    <span class="status">Disponible · versión 1.8</span>
+    <span class="status">Disponible · versión 1.8.1 · prueba gratis 7 días</span>
     <h1>Quién compra, quién vende y quién se retira, <em>precio a precio</em></h1>
     <p class="sub">OPB DOM es una escalera de precios para NinjaTrader 8 que junta en una sola ventana el libro de órdenes, lo que se ejecuta en cada nivel, cómo cambia la liquidez y el perfil de la sesión. Es el DOM con el que opero cada día NQ y MNQ en el canal.</p>
-    <div class="cta"><a class="btn main" href="#licencia">Solicitar licencia</a><a class="btn" href="https://www.youtube.com/@opb_labs" target="_blank" rel="noopener">▶ Verlo en operativas reales</a></div>
-    <div class="trust"><span>NinjaTrader 8</span><span>NQ · MNQ · ES</span><span>Español e inglés</span><span>Manual completo</span></div>
+    <div class="offerbar"><span class="offer">Oferta hasta el 31/12/2026</span><span>Pago único <b>169 $</b> <s style="color:var(--t3)">220 $</s></span></div>
+    <div class="cta"><a class="btn main" href="#licencia">Pruébalo gratis 7 días</a><a class="btn" href="https://www.youtube.com/@opb_labs" target="_blank" rel="noopener">▶ Verlo en operativas reales</a></div>
+    <div class="trust"><span>Prueba gratis 7 días</span><span>NinjaTrader 8</span><span>NQ · MNQ · ES</span><span>Español e inglés</span><span>Manual completo</span></div>
   </div>
   <figure class="shot">
     <div class="bar">OPB DOM — NQ 12-26 <i>Ticks: 4 · RTH · barras de rango</i></div>
@@ -116,7 +130,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <section id="zonas"><div class="wrap">
   <span class="kicker">Zonas de imbalance</span>
   <h2>Las mismas zonas que tu <em>footprint</em>, en el DOM</h2>
-  <p class="sub">El DOM reconstruye las velas de minutos o de rango igual que NinjaTrader y aplica las reglas del footprint OPBFootprintV2: ratio diagonal, volumen mínimo en RTH y ETH, imbalances seguidos y ticks por nivel. La zona aparece en el DOM a la vez que en el gráfico, incluso mientras la vela se forma.</p>
+  <p class="sub">El DOM reconstruye las velas de minutos o de rango igual que NinjaTrader y aplica las reglas del footprint OPBFootprintV2: ratio diagonal, volumen mínimo en RTH y ETH, imbalances seguidos y ticks por nivel. La zona aparece en el DOM a la vez que en el gráfico, incluso mientras la vela se forma. Y no necesitas tener el gráfico abierto: <b>las zonas de imbalance del footprint, directamente en el DOM</b>.</p>
   <figure class="shot" style="margin-top:28px">
     <img src="assets/opb-dom-imb.jpg" alt="A la izquierda, el footprint de rango de NinjaTrader con un rectángulo de imbalance vendedor; a la derecha, el OPB DOM con la misma zona S×3 10:48 en la columna IMB" width="1468" height="320">
     <figcaption>Misma vela, misma zona: el footprint (izquierda) y la columna IMB del OPB DOM (derecha), en el NQ con barras de rango 100.</figcaption>
@@ -148,21 +162,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </div></section>
 
 <section id="licencia"><div class="wrap">
-  <span class="kicker">Cómo conseguirlo</span>
-  <h2>Licencia ligada a tu PC, <em>por correo</em></h2>
-  <p class="sub">Por ahora la venta es directa: me escribes, te envío el DOM y tu clave. Sin intermediarios.</p>
-  <div class="steps">
-    <div class="step"><h3>Escríbeme</h3><p>Pídelo en <b>contacto@opb-labs.com</b> y dime si prefieres pago único o suscripción. Te respondo con el precio y el archivo de instalación.</p></div>
-    <div class="step"><h3>Instala y copia tu Machine ID</h3><p>Importa el .zip en NinjaTrader 8 (Tools → Import → NinjaScript Add-On), abre OPB DOM y copia el Machine ID del panel Licencia.</p></div>
-    <div class="step"><h3>Activa tu clave</h3><p>Envíame el Machine ID, recibe tu clave de licencia, pégala en el panel y pulsa Activar. Listo.</p></div>
+  <span class="kicker">Precios y licencia</span>
+  <h2>Pruébalo 7 días gratis, <em>luego decides</em></h2>
+  <p class="sub">La prueba empieza sola al instalarlo, con todas las funciones y sin tarjeta. Si te convence, eliges pago único o suscripción. La venta es directa, por correo, sin intermediarios.</p>
+  <div class="price">
+    <div class="pcard hot">
+      <span class="offer">Oferta hasta el 31/12/2026</span>
+      <h3 style="margin-top:14px">Pago único</h3>
+      <div class="amount">169 $<s>220 $</s></div>
+      <p>Licencia perpetua para tu PC: no caduca. Precio normal 220 $ a partir del 1 de enero de 2027.</p>
+      <div class="cta" style="margin-top:22px"><a class="btn main" href="mailto:contacto@opb-labs.com?subject=OPB%20DOM%20-%20oferta%20pago%20%C3%BAnico%20169%20%24">Quiero la oferta</a><a class="btn" href="#contacto">Probar primero</a></div>
+    </div>
+    <div class="pcard">
+      <span class="mini">Sin compromiso</span>
+      <h3 style="margin-top:14px">Suscripción</h3>
+      <div class="amount">15 $<small> / mes</small></div>
+      <table>
+        <thead><tr><th>Periodo</th><th>Precio</th><th>Sale al mes</th></tr></thead>
+        <tbody>
+          <tr><td>Mensual</td><td>15 $</td><td>15 $</td></tr>
+          <tr><td>Trimestral</td><td>39 $</td><td>13 $</td></tr>
+          <tr><td>Semestral</td><td>69 $</td><td>11,50 $</td></tr>
+          <tr><td>Anual</td><td>129 $</td><td>10,75 $</td></tr>
+        </tbody>
+      </table>
+      <p>El DOM avisa 7 días antes de que caduque; se renueva con una clave nueva.</p>
+    </div>
   </div>
-  <table>
-    <thead><tr><th>Modalidad</th><th>Duración</th><th>Al terminar</th></tr></thead>
-    <tbody>
-      <tr><td>Pago único</td><td>Perpetua</td><td>No caduca</td></tr>
-      <tr><td>Suscripción</td><td>Hasta la fecha de la licencia</td><td>Aviso 7 días antes; se renueva con una clave nueva</td></tr>
-    </tbody>
-  </table>
+  <p class="mini" style="margin-top:14px">Precios en dólares estadounidenses (USD). La oferta es solo para el pago único.</p>
+  <div class="steps">
+    <div class="step"><h3>Pídelo y pruébalo</h3><p>Escríbeme a <b>contacto@opb-labs.com</b> y te envío el archivo de instalación. Impórtalo en NinjaTrader 8 (Tools → Import → NinjaScript Add-On): la prueba de 7 días empieza sola.</p></div>
+    <div class="step"><h3>Elige y envía tu Machine ID</h3><p>Cuando quieras comprarlo, dime si prefieres pago único o qué periodo de suscripción, y envíame el Machine ID del panel Licencia (botón Copiar).</p></div>
+    <div class="step"><h3>Activa tu clave</h3><p>Recibes tu clave de licencia: pégala en el panel y pulsa Activar. Tus ajustes y perfiles de la prueba se conservan.</p></div>
+  </div>
 </div></section>
 
 <section id="requisitos"><div class="wrap split" style="align-items:start">
@@ -179,6 +211,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div>
     <span class="kicker">Preguntas frecuentes</span>
     <h2>Antes de pedirlo</h2>
+    <details><summary>¿Cómo funciona la prueba gratuita?</summary><p>Dura 7 días desde que abres el DOM por primera vez en ese PC, con todas las funciones y sin tarjeta. Al terminar, el DOM te pide una licencia; lo que hayas configurado se conserva al activarla.</p></details>
     <details><summary>¿El DOM me dice cuándo comprar o vender?</summary><p>No. Muestra lo que pasa en el libro y en las operaciones para que tomes tus decisiones. Ninguna columna, alerta ni zona es una señal de entrada.</p></details>
     <details><summary>¿Puedo usarlo en dos ordenadores?</summary><p>Cada licencia va ligada al Machine ID de un PC. Si cambias de ordenador, escríbeme y lo vemos.</p></details>
     <details><summary>¿Necesito saber mucho de order flow?</summary><p>No. El manual empieza desde cero y explica cada columna con ejemplos. Además, el curso gratuito <a href="aprende.html">De cero a Orderflow</a> está en esta web.</p></details>
@@ -191,8 +224,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="contact">
     <span class="kicker">OPB DOM · by OPB Labs</span>
     <h2>¿Lo quieres probar en tu NinjaTrader?</h2>
-    <p class="sub" style="margin:0 auto">Escríbeme y te cuento precio, modalidades y cómo instalarlo. Atiendo en español y en inglés.</p>
-    <div class="cta"><a class="btn main" href="mailto:contacto@opb-labs.com?subject=Licencia%20OPB%20DOM&amp;body=Hola%2C%20me%20interesa%20el%20OPB%20DOM.%0D%0A%0D%0AModalidad%20(pago%20%C3%BAnico%20o%20suscripci%C3%B3n)%3A%20%0D%0AInstrumentos%20que%20opero%3A%20%0D%0A">Solicitar licencia</a></div>
+    <p class="sub" style="margin:0 auto">Escríbeme y te envío el instalador: 7 días gratis y, si te convence, 169 $ en pago único hasta el 31/12/2026. Atiendo en español y en inglés.</p>
+    <div class="cta"><a class="btn main" href="mailto:contacto@opb-labs.com?subject=OPB%20DOM&amp;body=Hola%2C%20me%20interesa%20el%20OPB%20DOM.%0D%0A%0D%0AQuiero%20(probarlo%207%20d%C3%ADas%20%2F%20pago%20%C3%BAnico%20%2F%20suscripci%C3%B3n%20mensual%2C%20trimestral%2C%20semestral%20o%20anual)%3A%20%0D%0AInstrumentos%20que%20opero%3A%20%0D%0A">Pedir el OPB DOM</a></div>
     <div class="mail"><code id="mail">contacto@opb-labs.com</code><button class="btn" id="copy" type="button">Copiar</button></div>
     <p class="ok" id="ok" aria-live="polite"></p>
   </div>
