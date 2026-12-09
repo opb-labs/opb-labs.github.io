@@ -89,6 +89,9 @@ details p{color:var(--t2);margin:10px 0 0}
 .offerbar{margin-top:18px;display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--t2);font-size:15px}
 .offerbar b{color:var(--w)}
 @media(max-width:860px){.price{grid-template-columns:1fr}}
+.countdown{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--t2)}
+.countdown b{color:var(--y);font-weight:600;font-variant-numeric:tabular-nums}
+.countdown small{color:var(--t3);font-size:12px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:860px){.hero,.split{grid-template-columns:1fr}.hero .shot{justify-self:start}.grid3,.steps,.colgrid{grid-template-columns:1fr}}
 @media(max-width:520px){section{padding:56px 0}.col{grid-template-columns:1fr;gap:4px}}
@@ -103,6 +106,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <h1>Quién compra, quién vende y quién se retira, <em>precio a precio</em></h1>
     <p class="sub">OPB DOM es una escalera de precios para NinjaTrader 8 que junta en una sola ventana el libro de órdenes, lo que se ejecuta en cada nivel, cómo cambia la liquidez y el perfil de la sesión. Es el DOM con el que opero cada día NQ y MNQ en el canal.</p>
     <div class="offerbar"><span class="offer">Oferta hasta el 31/12/2026</span><span>Pago único <b>169 $</b> <s style="color:var(--t3)">220 $</s></span></div>
+    <div class="countdown" data-end="2027-01-01T04:59:59Z" hidden style="margin-top:12px"><span>La oferta termina en</span><b></b><small>31/12 · 23:59 hora de Nueva York</small></div>
     <div class="cta"><a class="btn main" href="#licencia">Pruébalo gratis 7 días</a><a class="btn" href="https://www.youtube.com/@opb_labs" target="_blank" rel="noopener">▶ Verlo en operativas reales</a></div>
     <div class="trust"><span>Prueba gratis 7 días</span><span>NinjaTrader 8</span><span>NQ · MNQ · ES</span><span>Español e inglés</span><span>Manual completo</span></div>
   </div>
@@ -173,6 +177,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <h3 style="margin-top:14px">Pago único</h3>
       <div class="amount">169 $<s>220 $</s></div>
       <p>Licencia perpetua para tu PC: no caduca. Precio normal 220 $ a partir del 1 de enero de 2027.</p>
+      <div class="countdown" data-end="2027-01-01T04:59:59Z" hidden style="margin-top:12px"><span>La oferta termina en</span><b></b><small>31/12 · 23:59 hora de Nueva York</small></div>
       <div class="cta" style="margin-top:22px"><a class="btn main mailbtn" href="#contacto" data-su="OPB DOM - oferta pago único 169 $" data-body="">Quiero la oferta</a><a class="btn" href="#contacto">Probar primero</a></div>
     </div>
     <div class="pcard">
@@ -217,7 +222,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <details><summary>¿El DOM me dice cuándo comprar o vender?</summary><p>No. Muestra lo que pasa en el libro y en las operaciones para que tomes tus decisiones. Ninguna columna, alerta ni zona es una señal de entrada.</p></details>
     <details><summary>¿Puedo usarlo en dos ordenadores?</summary><p>Cada licencia va ligada al Machine ID de un PC. Si cambias de ordenador, escríbeme y lo vemos.</p></details>
     <details><summary>¿Necesito saber mucho de order flow?</summary><p>No. El manual empieza desde cero y explica cada columna con ejemplos. Además, el curso gratuito <a href="aprende.html">De cero a Orderflow</a> está en esta web.</p></details>
-    <details><summary>¿Está en inglés?</summary><p>Sí. Toma el idioma de NinjaTrader (español o inglés) y se puede cambiar en el panel Licencia.</p></details>
+    <details><summary>¿Está en inglés?</summary><p>Sí. Toma el idioma de NinjaTrader (español o inglés) y se puede cambiar en el panel Licencia. El manual está en español y en inglés, y te lo envío por correo al adquirir la licencia.</p></details>
     <details><summary>¿Cómo pido soporte?</summary><p>Por correo a contacto@opb-labs.com. Con el diagnóstico integrado lo normal es resolverlo en uno o dos correos.</p></details>
   </div>
 </div></section>
@@ -257,6 +262,18 @@ document.getElementById('copy').addEventListener('click',function(){
       window.location.href='mailto:'+MAIL+'?subject='+enc(su)+'&body='+enc(body);
     });
   });
+})();
+/* Cuenta atrás de la oferta: fecha real en data-end; al llegar se oculta sola */
+(function(){
+  var els=document.querySelectorAll('.countdown[data-end]');if(!els.length)return;
+  var L=document.documentElement.lang==='en'?{d:'d',h:'h',m:'m',s:'s'}:{d:'d',h:'h',m:'min',s:'s'};
+  function p(n){return n<10?'0'+n:n;}
+  function tick(){var left=false;
+    els.forEach(function(e){var t=Date.parse(e.getAttribute('data-end'))-Date.now();
+      if(t<=0){e.hidden=true;return;}left=true;e.hidden=false;var s=Math.floor(t/1000);
+      e.querySelector('b').textContent=Math.floor(s/86400)+' '+L.d+' '+p(Math.floor(s%86400/3600))+' '+L.h+' '+p(Math.floor(s%3600/60))+' '+L.m+' '+p(s%60)+' '+L.s;});
+    if(!left)clearInterval(iv);}
+  var iv=setInterval(tick,1000);tick();
 })();
 </script>
 </body>
