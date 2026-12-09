@@ -89,6 +89,9 @@ details p{color:var(--t2);margin:10px 0 0}
 .offerbar{margin-top:18px;display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--t2);font-size:15px}
 .offerbar b{color:var(--w)}
 @media(max-width:860px){.price{grid-template-columns:1fr}}
+.countdown{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--t2)}
+.countdown b{color:var(--y);font-weight:600;font-variant-numeric:tabular-nums}
+.countdown small{color:var(--t3);font-size:12px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:860px){.hero,.split{grid-template-columns:1fr}.hero .shot{justify-self:start}.grid3,.steps,.colgrid{grid-template-columns:1fr}}
 @media(max-width:520px){section{padding:56px 0}.col{grid-template-columns:1fr;gap:4px}}
@@ -103,6 +106,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <h1>Who is buying, who is selling and who is pulling out, <em>price by price</em></h1>
     <p class="sub">OPB DOM is a price ladder for NinjaTrader 8 that brings together, in a single window, the order book, what trades at each level, how liquidity changes and the session profile. It is the DOM I trade NQ and MNQ with every day on the channel.</p>
     <div class="offerbar"><span class="offer">Offer until 12/31/2026</span><span>One-time purchase <b>$169</b> <s style="color:var(--t3)">$220</s></span></div>
+    <div class="countdown" data-end="2027-01-01T04:59:59Z" hidden style="margin-top:12px"><span>Offer ends in</span><b></b><small>12/31 · 11:59 pm New York time</small></div>
     <div class="cta"><a class="btn main" href="#licencia">Try it free for 7 days</a><a class="btn" href="https://www.youtube.com/@opb_labs" target="_blank" rel="noopener">▶ See it in real sessions</a></div>
     <div class="trust"><span>7-day free trial</span><span>NinjaTrader 8</span><span>NQ · MNQ · ES</span><span>English and Spanish</span><span>Full user manual</span></div>
   </div>
@@ -173,6 +177,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <h3 style="margin-top:14px">One-time purchase</h3>
       <div class="amount">$169<s>$220</s></div>
       <p>Perpetual license for your PC: it never expires. Regular price $220 from January 1, 2027.</p>
+      <div class="countdown" data-end="2027-01-01T04:59:59Z" hidden style="margin-top:12px"><span>Offer ends in</span><b></b><small>12/31 · 11:59 pm New York time</small></div>
       <div class="cta" style="margin-top:22px"><a class="btn main mailbtn" href="#contacto" data-su="OPB DOM - one-time offer $169" data-body="">Get the offer</a><a class="btn" href="#contacto">Try it first</a></div>
     </div>
     <div class="pcard">
@@ -217,7 +222,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <details><summary>Does the DOM tell me when to buy or sell?</summary><p>No. It shows what happens in the book and in the trades so you can make your own decisions. No column, alert or zone is an entry signal.</p></details>
     <details><summary>Can I use it on two computers?</summary><p>Each license is tied to one PC's Machine ID. If you change computers, write to me and we will sort it out.</p></details>
     <details><summary>Do I need to know a lot about order flow?</summary><p>No. The manual starts from zero and explains each column with examples. The free course <a href="learn.html">From Zero to Order Flow</a> is also on this site.</p></details>
-    <details><summary>Is it in English?</summary><p>Yes. It follows NinjaTrader's language (English or Spanish) and can be changed in the License panel. The user manual is currently in Spanish; the English version is being updated.</p></details>
+    <details><summary>Is it in English?</summary><p>Yes. It follows NinjaTrader's language (English or Spanish) and can be changed in the License panel. The user manual is available in English and Spanish, and I email it to you when you get your license.</p></details>
     <details><summary>How do I get support?</summary><p>By email at contacto@opb-labs.com. With the built-in diagnostics it is usually solved in one or two emails.</p></details>
   </div>
 </div></section>
@@ -257,6 +262,18 @@ document.getElementById('copy').addEventListener('click',function(){
       window.location.href='mailto:'+MAIL+'?subject='+enc(su)+'&body='+enc(body);
     });
   });
+})();
+/* Cuenta atrás de la oferta: fecha real en data-end; al llegar se oculta sola */
+(function(){
+  var els=document.querySelectorAll('.countdown[data-end]');if(!els.length)return;
+  var L=document.documentElement.lang==='en'?{d:'d',h:'h',m:'m',s:'s'}:{d:'d',h:'h',m:'min',s:'s'};
+  function p(n){return n<10?'0'+n:n;}
+  function tick(){var left=false;
+    els.forEach(function(e){var t=Date.parse(e.getAttribute('data-end'))-Date.now();
+      if(t<=0){e.hidden=true;return;}left=true;e.hidden=false;var s=Math.floor(t/1000);
+      e.querySelector('b').textContent=Math.floor(s/86400)+' '+L.d+' '+p(Math.floor(s%86400/3600))+' '+L.h+' '+p(Math.floor(s%3600/60))+' '+L.m+' '+p(s%60)+' '+L.s;});
+    if(!left)clearInterval(iv);}
+  var iv=setInterval(tick,1000);tick();
 })();
 </script>
 </body>
