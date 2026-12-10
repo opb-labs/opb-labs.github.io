@@ -1,0 +1,86 @@
+<!-- Bloque TradeAI News para opb-labs.com/herramientas.html
+     Pégalo donde estén las herramientas de terceros (por ejemplo, junto a PowerFlow).
+     Si tu web ya carga Montserrat, puedes borrar la línea <link>. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
+
+<section class="opb-partner" id="tradeainews">
+  <style>
+    .opb-partner{font-family:Montserrat,system-ui,sans-serif;background:#0B0B0C;color:#F2F2F2;
+      border:1px solid #1f2226;border-top:8px solid #1496BE;border-radius:10px;padding:28px 28px 22px;max-width:760px;margin:32px auto}
+    .opb-partner .disc{display:inline-block;font-size:12px;font-weight:600;color:#BEC2C8;
+      background:#16181b;border:1px solid #2a2d31;border-radius:6px;padding:6px 10px;margin-bottom:16px}
+    .opb-partner h3{font-weight:800;font-size:24px;margin:0 0 4px;letter-spacing:.3px}
+    .opb-partner h4{font-weight:600;font-size:16px;color:#F2F2F2;margin:20px 0 8px}
+    .opb-partner .sub{color:#1496BE;font-weight:600;margin:0 0 16px}
+    .opb-partner p{color:#BEC2C8;font-weight:500;line-height:1.6;margin:0 0 12px}
+    .opb-partner ul,.opb-partner ol{margin:0 0 14px;padding-left:22px;color:#E6E6E6;line-height:1.7}
+    .opb-partner li b{color:#F2F2F2}
+    .opb-partner .note{border-left:3px solid #FFE14D;padding:8px 12px;background:#141414;color:#BEC2C8;font-size:14px;margin:4px 0 18px}
+    .opb-partner .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media(max-width:640px){.opb-partner .cols{grid-template-columns:1fr}}
+    .opb-partner .ok h4{color:#4CD964}
+    .opb-partner .ko h4{color:#FF5252}
+    .opb-partner .offer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 16px}
+    .opb-partner .code{font-weight:800;font-size:18px;letter-spacing:2px;color:#1496BE;border:1px dashed #1496BE;border-radius:6px;padding:4px 12px}
+    .opb-partner .btn{display:inline-block;background:#1496BE;color:#F2F2F2;text-decoration:none;font-weight:600;
+      padding:12px 20px;border-radius:8px}
+    .opb-partner .btn:hover{filter:brightness(1.1)}
+    .opb-partner .risk{font-size:12px;color:#787C82;margin-top:16px}
+  </style>
+
+  <span class="disc">#publi · Soy partner de TradeAI News y recibo una comisión y acceso gratuito a la plataforma.</span>
+
+  <h3>TradeAI News</h3>
+  <p class="sub">Contexto de gamma para NQ/ES: régimen, flip y muros</p>
+
+  <p>Calcula la gamma estimada a partir de las opciones de SPY y QQQ y la traduce a niveles de ES y NQ:
+  régimen de gamma, gamma flip, muros de call/put, movimiento esperado del día y un diario que marca el contexto de cada entrada.</p>
+
+  <div class="note">
+    Usa vencimientos de 0 a 7 días o más largos. <b>No incluye 0DTE</b> ni opciones de índice (SPX/NDX), y no da señales de entrada.
+    Para los niveles intradía 0DTE sigo usando PowerFlow.
+  </div>
+
+  <div class="cols">
+    <div class="ok">
+      <h4>✓ Encaja bien si…</h4>
+      <ul>
+        <li>Operas opciones o acciones de SPY/QQQ a varios días</li>
+        <li>Haces swing en futuros o mantienes posiciones más de una sesión</li>
+        <li>Estás empezando con el GEX y quieres entender el régimen sin tanto ruido</li>
+        <li>Llevas diario y quieres ver en qué contexto ganas y pierdes</li>
+      </ul>
+    </div>
+    <div class="ko">
+      <h4>✗ No es para ti si…</h4>
+      <ul>
+        <li>Buscas niveles 0DTE para entrar y salir</li>
+        <li>Operas opciones 0DTE de SPX o NDX</li>
+        <li>Quieres señales de compra o venta</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>Si operas con niveles 0DTE: ideas para complementarlos</h4>
+  <ol>
+    <li><b>Antes de abrir:</b> mira el régimen al cierre. <i>Amplifying</i> (gamma negativa) suele dar días de expansión;
+      <i>Dampening</i>, días de vuelta a los niveles. El movimiento esperado te ayuda a decidir el tamaño (MNQ o NQ).</li>
+    <li><b>Confluencia:</b> un nivel 0DTE que coincide con un muro semanal es una zona de más peso.
+      Si no coinciden, mandan los 0DTE.</li>
+    <li><b>Fuera de rango:</b> si el precio rompe los muros semanales, cuidado con fadear extremos.</li>
+    <li><b>Diario:</b> importa tus operaciones y compara tus resultados según el régimen de gamma.</li>
+  </ol>
+  <p style="font-size:14px">Son ideas de uso para quien empieza a combinar niveles, no una estrategia probada.
+  Pruébalas en simulado antes de llevarlas a real.</p>
+
+  <div class="offer">
+    <span>Código</span><span class="code">OPB</span>
+    <span style="color:#BEC2C8">21 días de Pro gratis, sin tarjeta · Hasta el 4 de enero: 5 meses de Pro por el precio de 3</span>
+  </div>
+
+  <a class="btn" href="https://tradeainews.com/partners/opb-labs?utm_source=opb-labs&utm_medium=web&utm_campaign=navidad-2026&utm_content=herramientas"
+     target="_blank" rel="sponsored noopener">Probar TradeAI News con el código OPB →</a>
+
+  <p class="risk">Contenido educativo. No es asesoramiento financiero. Operar futuros conlleva un riesgo elevado de pérdidas.
+  Los resultados pasados no garantizan resultados futuros. OPB Labs · opb-labs.com</p>
+</section>
