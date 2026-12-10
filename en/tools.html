@@ -72,7 +72,18 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--t3);font-size:13.5px}
 footer a{color:var(--t2)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-@media(max-width:860px){.hero,.product{grid-template-columns:1fr}.shot{justify-self:start}.grid3{grid-template-columns:1fr}.links a:not(.yt):not(.act){display:none}}
+/* Herramientas recomendadas de terceros (afiliados) */
+.disc{display:inline-block;font-size:12.5px;font-weight:600;color:var(--t2);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 11px;margin:18px 0 0}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.fit .card h3{font-size:16px;margin:0 0 10px}
+.fit .yes h3{color:var(--g)}.fit .no h3{color:var(--r)}
+.fit ul{margin:0;padding-left:18px;color:var(--t2);font-size:15px;line-height:1.7}
+.ideas{margin:12px 0 0;padding-left:20px;color:var(--t2);display:grid;gap:8px;max-width:46em}
+.ideas b{color:var(--w)}
+.note{border-left:3px solid var(--y);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;color:var(--t2);font-size:14.5px;margin:18px 0 0;max-width:46em}
+.code{font-family:"JetBrains Mono",monospace;font-weight:600;letter-spacing:.12em;color:var(--acc);border:1px dashed rgba(20,150,190,.6);border-radius:8px;padding:6px 12px}
+.risk{font-size:12.5px;color:var(--t3);margin:16px 0 0;max-width:46em}
+@media(max-width:860px){.hero,.product{grid-template-columns:1fr}.shot{justify-self:start}.grid3,.fit{grid-template-columns:1fr}.links a:not(.yt):not(.act){display:none}}
 @media(max-width:520px){.lim{flex-direction:column}section{padding:56px 0}}
 </style>
 </head>
@@ -165,6 +176,49 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
     <div class="card"><span class="mini">Indicator</span><h3>OPB CVD</h3><p>Cumulative delta as candles below the chart, to see whether the flow is following price.</p></div>
     <div class="card"><span class="mini">Indicator</span><h3>OPB GEX</h3><p>The day's gamma regime (positive, range; negative, trend) alongside 0DTE GEX levels.</p></div>
   </div>
+</div></section>
+
+<section id="recomendadas"><div class="wrap">
+  <span class="kicker">Third-party tools</span>
+  <h2>TradeAI News: gamma context for NQ/ES</h2>
+  <span class="disc">#ad · I’m a TradeAI News partner and receive a commission and free access to the platform.</span>
+  <p class="sub" style="margin-top:16px">It estimates gamma from SPY and QQQ options and translates it into ES and NQ levels: gamma regime, gamma flip, call/put walls, the day’s expected move, and a journal that records the market context of every entry.</p>
+  <p class="note">It uses 0–7 DTE and longer expirations. <b>It does not include 0DTE</b> or index options (SPX/NDX), and it gives no entry signals. It is not related to OPB GEX or to any OPB Labs tool.</p>
+
+  <div class="fit">
+    <div class="card yes">
+      <h3>✓ A good fit if you…</h3>
+      <ul>
+        <li>Trade SPY/QQQ options or shares over several days</li>
+        <li>Swing trade futures or hold positions beyond one session</li>
+        <li>Are new to GEX and want to understand the regime without the noise</li>
+        <li>Keep a journal and want to see in which context you win and lose</li>
+      </ul>
+    </div>
+    <div class="card no">
+      <h3>✗ Not for you if you…</h3>
+      <ul>
+        <li>Need 0DTE levels to enter and exit</li>
+        <li>Trade SPX or NDX 0DTE options</li>
+        <li>Want buy or sell signals</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="mini" style="margin-top:30px">If you trade 0DTE levels: ideas to complement them</p>
+  <ol class="ideas">
+    <li><b>Before the open:</b> check the regime at the close. <i>Amplifying</i> (negative gamma) tends to bring expansion days; <i>Dampening</i>, days that revert to the levels. The expected move helps you choose your size (MNQ or NQ).</li>
+    <li><b>Confluence:</b> a 0DTE level that lines up with a weekly wall is a stronger zone. If they don’t line up, the 0DTE levels lead.</li>
+    <li><b>Out of range:</b> if price breaks the weekly walls, be careful fading extremes.</li>
+    <li><b>Journal:</b> import your trades and compare your results by gamma regime.</li>
+  </ol>
+  <p class="risk">These are usage ideas for traders starting to combine levels, not a tested strategy. Try them in simulation before going live.</p>
+
+  <div class="cta" style="align-items:center">
+    <a class="btn main" href="https://tradeainews.com/partners/opb-labs?utm_source=opb-labs&amp;utm_medium=web&amp;utm_campaign=navidad-2026&amp;utm_content=tools-en" target="_blank" rel="sponsored noopener">Try TradeAI News →</a>
+    <span>Code <span class="code">OPB</span></span>
+  </div>
+  <p class="risk">21 days of Pro free, no card. Until January 4: 5 months of Pro for the price of 3. Educational content, not financial advice. Trading futures involves a substantial risk of loss.</p>
 </div></section>
 
 <section id="contacto"><div class="wrap">
