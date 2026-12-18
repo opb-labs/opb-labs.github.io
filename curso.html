@@ -77,6 +77,24 @@ table.tb td b{color:var(--w)}
 .check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:var(--t2);font-size:15px;cursor:pointer}
 .check input{width:18px;height:18px;accent-color:var(--g);margin-top:3px;flex:none;cursor:pointer}
 .check li.done{color:var(--t3);text-decoration:line-through}
+/* fases guiadas: se abren en orden */
+.phase.locked>:not(.phase-head):not(.goal):not(.lockbox){display:none}
+.phase.locked .num{background:var(--panel2);color:var(--t3);border:1px solid var(--line)}
+.lockbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border:1px dashed #3a3d44;border-radius:12px;background:#0f1012}
+.lockbox svg{flex:none}
+.lockbox p{flex:1;min-width:220px;margin:0;color:var(--t2);font-size:15px}
+.lockbox p b{color:var(--w)}
+.lockbox a{text-decoration:none}
+.chip.locked{opacity:.5}
+.chip.locked:hover{transform:none}
+.chip .lk{display:inline-block;vertical-align:-1px;margin-left:4px}
+.chip.current{border-color:var(--acc)}
+.nextnote{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(76,217,100,.08);border:1px solid rgba(76,217,100,.35);color:var(--t2);font-size:14.5px}
+.nextnote b{color:var(--g)}
+.guide{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;color:var(--t3);font-size:13px}
+.guide button{background:none;border:0;padding:0;color:var(--t2);text-decoration:underline;cursor:pointer;font:inherit}
+.guide button:hover{color:var(--w)}
+.lockbox[hidden],.nextnote[hidden],.guide[hidden],.chip .lk[hidden]{display:none}
 .exercise{align-self:start;background:rgba(255,225,77,.06);border:1px dashed rgba(255,225,77,.4);border-radius:10px;padding:12px 14px;margin:16px 0;color:var(--t2);font-size:15px}
 .exercise b{color:var(--y)}
 /* DOM */
@@ -138,6 +156,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 50px;colo
 
   <nav class="roadmap" id="roadmap"></nav>
   <div class="progress"><span>Tu progreso</span><div class="track"><div class="fill" id="pfill"></div></div><b id="ptext">0%</b></div>
+  <div class="guide" id="guide" hidden><span id="gtext"></span><button type="button" id="gbtn"></button></div>
 </header>
 
 <!-- FASE 0 -->
@@ -583,25 +602,79 @@ function fit(cv,h){const dpr=Math.min(window.devicePixelRatio||1,2);const w=cv.c
 function watch(el,cb){if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>cb(e.isIntersecting)),{threshold:0.02}).observe(el)}else cb(true)}
 function hgrid(c,x0,x1,y0,y1,n){c.strokeStyle=C.grid;c.lineWidth=1;for(let i=0;i<=n;i++){const y=Math.round(y0+(y1-y0)*i/n)+.5;c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();}}
 
-/* ---------- Roadmap + progreso ---------- */
+/* ---------- Roadmap + progreso + fases guiadas ---------- */
 (function(){
+  const LOCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   const nav=document.getElementById('roadmap');
-  document.querySelectorAll('section.phase[data-title]').forEach((s,i)=>{
+  const phases=[...document.querySelectorAll('section.phase[data-title]')];
+  phases.forEach((s,i)=>{
     const a=document.createElement('a');a.className='chip';a.href='#'+s.id;
-    a.innerHTML='<small>FASE '+i+'</small><strong>'+s.dataset.title+'</strong><span class="bar"></span>';nav.appendChild(a);
+    a.innerHTML='<small>FASE '+i+'<span class="lk" hidden>'+LOCK+'</span></small><strong>'+s.dataset.title+'</strong><span class="bar"></span>';nav.appendChild(a);
   });
-  let saved={};try{saved=JSON.parse(localStorage.getItem('plan-of-check')||'{}')}catch(e){}
+  const chips=[...nav.querySelectorAll('.chip')];
+  function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  let saved=load('plan-of-check',{});
   const boxes=[...document.querySelectorAll('.check input')];
+  const lists=phases.map(s=>[...s.querySelectorAll('.check input')]);
+  const complete=i=>lists[i].length>0&&lists[i].every(b=>b.checked);
+
+  /* Fase abierta más alta. Se guarda para que lo ya abierto no se vuelva a cerrar.
+     Para quien ya tenía progreso: se abre hasta la primera fase sin completar
+     y, como mínimo, hasta la última fase con alguna casilla marcada. */
+  let open=load('plan-of-open',null), all=load('plan-of-all',false);
+  if(typeof open!=='number'){
+    boxes.forEach((b,i)=>{b.checked=!!saved[i]});
+    let f=0;while(f<phases.length-1&&complete(f))f++;
+    lists.forEach((l,i)=>{if(l.some(b=>b.checked))f=Math.max(f,i)});
+    open=f;save('plan-of-open',open);
+  }
+
+  phases.forEach((s,i)=>{
+    if(i===0)return;
+    const box=document.createElement('div');box.className='lockbox';box.hidden=true;
+    box.innerHTML=LOCK.replace('width="14" height="14"','width="26" height="26" style="color:var(--t3)"')+
+      '<p><b>Fase bloqueada.</b> Se abre al completar el checklist de la fase '+(i-1)+' («'+phases[i-1].dataset.title+'»). Ir en orden hace que cada fase se entienda.</p>'+
+      '<a class="btn on" href="#">Ir a la fase en curso</a>';
+    s.querySelector('.phase-head').after(box);
+    const ul=s.querySelector('.goal');if(ul)ul.after(box);
+  });
+  phases.forEach((s,i)=>{
+    const ul=s.querySelector('.check');if(!ul||i===phases.length-1)return;
+    const n=document.createElement('div');n.className='nextnote';n.hidden=true;
+    n.innerHTML='<b>✓ Fase '+i+' completada.</b><span>La fase '+(i+1)+' ya está abierta.</span>';
+    ul.after(n);
+  });
+
+  function render(){
+    phases.forEach((s,i)=>{
+      const lock=!all&&i>open;
+      s.classList.toggle('locked',lock);
+      const lb=s.querySelector('.lockbox');if(lb){lb.hidden=!lock;lb.querySelector('a').href='#'+phases[Math.min(open,phases.length-1)].id;}
+      chips[i].classList.toggle('locked',lock);
+      chips[i].classList.toggle('current',!all&&i===open);
+      chips[i].querySelector('.lk').hidden=!lock;
+      chips[i].title=lock?'Bloqueada: completa la fase '+(i-1):'';
+      const nn=s.querySelector('.nextnote');if(nn)nn.hidden=!(complete(i)&&(all||open>i));
+    });
+    const g=document.getElementById('guide');g.hidden=false;
+    document.getElementById('gtext').textContent=all?'Todas las fases están abiertas.':'Las fases se abren en orden al completar el checklist de la anterior.';
+    document.getElementById('gbtn').textContent=all?'Volver al modo guiado':'¿Ya tienes experiencia? Abrir todas las fases';
+  }
+  document.getElementById('gbtn').addEventListener('click',()=>{all=!all;save('plan-of-all',all);render();});
+
   boxes.forEach((b,i)=>{b.checked=!!saved[i];b.closest('li').classList.toggle('done',b.checked);
-    b.addEventListener('change',()=>{saved[i]=b.checked;b.closest('li').classList.toggle('done',b.checked);try{localStorage.setItem('plan-of-check',JSON.stringify(saved))}catch(e){}upd();});
+    b.addEventListener('change',()=>{saved[i]=b.checked;b.closest('li').classList.toggle('done',b.checked);save('plan-of-check',saved);
+      while(open<phases.length-1&&complete(open)){open++;}save('plan-of-open',open);upd();render();});
     b.closest('li').addEventListener('click',e=>{if(e.target!==b){b.checked=!b.checked;b.dispatchEvent(new Event('change'))}});
   });
   function upd(){const t=boxes.length,d=boxes.filter(b=>b.checked).length,p=Math.round(d/t*100);
     document.getElementById('pfill').style.width=p+'%';document.getElementById('ptext').textContent=p+'%';
-    const chips=nav.querySelectorAll('.chip');
     document.querySelectorAll('.check').forEach(ul=>{const bs=[...ul.querySelectorAll('input')];const f=bs.filter(b=>b.checked).length/bs.length;const ch=chips[+ul.dataset.phase];if(ch)ch.querySelector('.bar').style.width=(f*100)+'%';});
   }
-  upd();
+  upd();render();
+  /* si se entra con un enlace a una fase (#fase-6), volver a situarla tras ocultar el contenido bloqueado */
+  if(/^#fase-\d+$/.test(location.hash)){const t=document.querySelector(location.hash);const go=()=>{if(t&&location.hash==='#'+t.id&&scrollY<t.offsetTop+t.offsetHeight)t.scrollIntoView()};if(t){requestAnimationFrame(go);addEventListener('load',go,{once:true});if(document.fonts)document.fonts.ready.then(go);}}
 })();
 
 /* ---------- Fase 1: subasta ---------- */
